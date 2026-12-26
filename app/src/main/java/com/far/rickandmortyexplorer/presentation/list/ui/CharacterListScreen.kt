@@ -50,6 +50,8 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.far.rickandmortyexplorer.R
 import com.far.rickandmortyexplorer.domain.model.AppError
@@ -81,6 +83,10 @@ fun CharacterListRoute(
     val snackbarHostState = remember { SnackbarHostState() }
     val favoriteError = stringResource(R.string.error_favorite)
 
+    LifecycleEventEffect(Lifecycle.Event.ON_START) {
+        viewModel.onIntent(ListViewIntent.LoadFirstPage)
+    }
+
     ObserveEvents(viewModel.events) { event ->
         when (event) {
             is ListViewEvent.NavigateToDetail -> onOpenCharacter(event.id)
@@ -89,13 +95,19 @@ fun CharacterListRoute(
         }
     }
 
+    CharacterListScreen(
+        state = state,
+        onIntent = viewModel::onIntent,
+        snackbarHostState = snackbarHostState
+    )
+
 }
 
 @Composable
 fun CharacterListScreen(
     state: ListViewState,
     onIntent: (ListViewIntent) -> Unit,
-    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
+    snackbarHostState: SnackbarHostState,
 ) {
     Scaffold(
         topBar = {
@@ -333,7 +345,11 @@ private fun CharacterListScreenPreview(
     @PreviewParameter(ListStateProvider::class) state: ListViewState,
 ) {
     PreviewSurface {
-        CharacterListScreen(state = state, onIntent = {})
+        CharacterListScreen(
+            state = state,
+            onIntent = {},
+            snackbarHostState = remember { SnackbarHostState() },
+        )
     }
 }
 

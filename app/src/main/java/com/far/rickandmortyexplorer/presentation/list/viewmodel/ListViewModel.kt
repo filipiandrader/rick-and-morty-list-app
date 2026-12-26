@@ -31,13 +31,18 @@ class ListViewModel(
 ) {
 
     private var loadJob: Job? = null
+    private var favoritesJob: Job? = null
 
     override fun onIntent(intent: ListViewIntent) {
         when (intent) {
-            ListViewIntent.LoadFirstPage -> loadFirstPage()
+            ListViewIntent.LoadFirstPage -> {
+                observeFavorites()
+                if (!hasResult() && loadJob?.isActive != true) loadFirstPage()
+            }
+
             ListViewIntent.LoadNextPage -> loadNextPage()
             ListViewIntent.RetryNextPage -> retryNextPage()
-            ListViewIntent.Retry -> retryNextPage()
+            ListViewIntent.Retry -> loadFirstPage()
             is ListViewIntent.ChangeQuery -> changeQuery(intent.query)
             is ListViewIntent.SelectStatus -> selectStatus(intent.status)
             is ListViewIntent.OpenCharacter -> navigateToDetail(intent.id)
@@ -68,12 +73,16 @@ class ListViewModel(
         loadFirstPage()
     }
 
-    private fun loadFirstPage(debounceMillis: Long = 0) {
-        observeFavoriteIds()
+    private fun observeFavorites() {
+        // o ON_START se repete; um único coletor basta
+        if (favoritesJob?.isActive == true) return
+        favoritesJob = observeFavoriteIds()
             .onEach { ids -> setState { copy(favoriteIds = ids) } }
             .catch { sendEvent(ListViewEvent.ShowFavoriteError) }
             .launchIn(viewModelScope)
+    }
 
+    private fun loadFirstPage(debounceMillis: Long = 0) {
         loadJob?.cancel()
 
         loadJob = viewModelScope.launch {
@@ -131,6 +140,11 @@ class ListViewModel(
 
     private fun currentFilter() =
         CharacterFilter(name = state.value.query, status = state.value.selectedStatus)
+
+    // o ON_START se repete; voltar para a tela não pode descartar as páginas já carregadas
+    private fun hasResult() = state.value.content.let {
+        it is ListViewState.Content.Loaded || it is ListViewState.Content.Empty
+    }
 
     private fun loadedContent() = state.value.content as? ListViewState.Content.Loaded
 
