@@ -4,12 +4,14 @@ import com.far.rickandmortyexplorer.domain.model.AppError
 import com.far.rickandmortyexplorer.domain.model.Character
 import com.far.rickandmortyexplorer.domain.model.CharacterStatus
 import com.far.rickandmortyexplorer.presentation.base.ViewState
+import com.far.rickandmortyexplorer.presentation.component.CharacterLayout
 
 data class ListViewState(
     val query: String = "",
     val selectedStatus: CharacterStatus? = null,
     val content: Content = Content.Loading,
     val favoriteIds: Set<Int> = emptySet(),
+    val layout: CharacterLayout = CharacterLayout.GRID,
 ) : ViewState {
 
     sealed interface Content {

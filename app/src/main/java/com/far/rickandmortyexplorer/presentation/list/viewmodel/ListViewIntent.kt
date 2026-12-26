@@ -13,4 +13,5 @@ interface ListViewIntent : ViewIntent {
     data class OpenCharacter(val id: Int) : ListViewIntent
     data class ToggleFavorite(val id: Int) : ListViewIntent
     data object OpenFavorites : ListViewIntent
+    data object ToggleLayout : ListViewIntent
 }

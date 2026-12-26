@@ -10,6 +10,7 @@ import com.far.rickandmortyexplorer.domain.usecase.GetCharactersUseCase
 import com.far.rickandmortyexplorer.domain.usecase.ObserveFavoriteIdsUseCase
 import com.far.rickandmortyexplorer.domain.usecase.ToggleFavoriteUseCase
 import com.far.rickandmortyexplorer.presentation.base.BaseViewModel
+import com.far.rickandmortyexplorer.presentation.component.CharacterLayout
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.catch
@@ -27,6 +28,8 @@ class ListViewModel(
     initialState = ListViewState(
         query = savedStateHandle.get<String>(KEY_QUERY).orEmpty(),
         selectedStatus = savedStateHandle.get<String>(KEY_STATUS)?.let(CharacterStatus::valueOf),
+        layout = savedStateHandle.get<String>(KEY_LAYOUT)?.let(CharacterLayout::valueOf)
+            ?: CharacterLayout.GRID,
     )
 ) {
 
@@ -48,6 +51,7 @@ class ListViewModel(
             is ListViewIntent.OpenCharacter -> navigateToDetail(intent.id)
             is ListViewIntent.ToggleFavorite -> changeFavorite(intent.id)
             ListViewIntent.OpenFavorites -> navigateToFavorites()
+            ListViewIntent.ToggleLayout -> toggleLayout()
         }
     }
 
@@ -71,6 +75,15 @@ class ListViewModel(
         savedStateHandle[KEY_STATUS] = status?.name
         setState { copy(selectedStatus = status) }
         loadFirstPage()
+    }
+
+    private fun toggleLayout() {
+        val layout = when (state.value.layout) {
+            CharacterLayout.GRID -> CharacterLayout.LIST
+            CharacterLayout.LIST -> CharacterLayout.GRID
+        }
+        savedStateHandle[KEY_LAYOUT] = layout.name
+        setState { copy(layout = layout) }
     }
 
     private fun observeFavorites() {
@@ -172,5 +185,6 @@ class ListViewModel(
         const val SEARCH_DEBOUNCE_MILLIS = 400L
         const val KEY_QUERY = "query"
         const val KEY_STATUS = "status"
+        const val KEY_LAYOUT = "layout"
     }
 }

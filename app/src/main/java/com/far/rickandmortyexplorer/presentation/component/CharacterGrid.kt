@@ -24,12 +24,16 @@ fun CharacterGrid(
     onCharacterClick: (Int) -> Unit,
     onFavoriteClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    layout: CharacterLayout = CharacterLayout.GRID,
     gridState: LazyGridState = rememberLazyGridState(),
     contentPadding: PaddingValues = PaddingValues(16.dp),
     footer: LazyGridScope.() -> Unit = {},
 ) {
     LazyVerticalGrid(
-        columns = GridCells.Adaptive(minSize = 160.dp),
+        columns = when (layout) {
+            CharacterLayout.GRID -> GridCells.Adaptive(minSize = 160.dp)
+            CharacterLayout.LIST -> GridCells.Fixed(1)
+        },
         modifier = modifier.fillMaxSize(),
         state = gridState,
         contentPadding = contentPadding,
@@ -37,12 +41,21 @@ fun CharacterGrid(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         items(items = characters, key = { it.id }) { character ->
-            CharacterCard(
-                character = character,
-                isFavorite = isFavorite(character.id),
-                onClick = { onCharacterClick(character.id) },
-                onFavoriteClick = { onFavoriteClick(character.id) },
-            )
+            when (layout) {
+                CharacterLayout.GRID -> CharacterCard(
+                    character = character,
+                    isFavorite = isFavorite(character.id),
+                    onClick = { onCharacterClick(character.id) },
+                    onFavoriteClick = { onFavoriteClick(character.id) },
+                )
+
+                CharacterLayout.LIST -> CharacterListItem(
+                    character = character,
+                    isFavorite = isFavorite(character.id),
+                    onClick = { onCharacterClick(character.id) },
+                    onFavoriteClick = { onFavoriteClick(character.id) },
+                )
+            }
         }
         footer()
     }
@@ -67,6 +80,20 @@ private fun CharacterGridPreview(
             isFavorite = { it == 1 },
             onCharacterClick = {},
             onFavoriteClick = {},
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun CharacterGridListLayoutPreview() {
+    PreviewSurface {
+        CharacterGrid(
+            characters = previewCharacters,
+            isFavorite = { it == 1 },
+            onCharacterClick = {},
+            onFavoriteClick = {},
+            layout = CharacterLayout.LIST,
         )
     }
 }

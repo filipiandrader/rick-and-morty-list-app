@@ -15,6 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Search
@@ -39,6 +40,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
@@ -58,6 +60,7 @@ import com.far.rickandmortyexplorer.domain.model.AppError
 import com.far.rickandmortyexplorer.domain.model.CharacterStatus
 import com.far.rickandmortyexplorer.presentation.base.ObserveEvents
 import com.far.rickandmortyexplorer.presentation.component.CharacterGrid
+import com.far.rickandmortyexplorer.presentation.component.CharacterLayout
 import com.far.rickandmortyexplorer.presentation.component.ErrorState
 import com.far.rickandmortyexplorer.presentation.component.LoadingState
 import com.far.rickandmortyexplorer.presentation.component.MessageState
@@ -114,6 +117,10 @@ fun CharacterListScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.list_title)) },
                 actions = {
+                    LayoutToggle(
+                        layout = state.layout,
+                        onToggle = { onIntent(ListViewIntent.ToggleLayout) },
+                    )
                     IconButton(onClick = { onIntent(ListViewIntent.OpenFavorites) }) {
                         Icon(
                             Icons.Default.Favorite,
@@ -149,9 +156,27 @@ fun CharacterListScreen(
                 is ListViewState.Content.Loaded -> LoadedContent(
                     content = content,
                     favoriteIds = state.favoriteIds,
+                    layout = state.layout,
                     onIntent = onIntent,
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun LayoutToggle(layout: CharacterLayout, onToggle: () -> Unit) {
+    IconButton(onClick = onToggle) {
+        when (layout) {
+            CharacterLayout.GRID -> Icon(
+                Icons.AutoMirrored.Filled.List,
+                contentDescription = stringResource(R.string.list_show_as_list),
+            )
+
+            CharacterLayout.LIST -> Icon(
+                painterResource(R.drawable.ic_grid_view),
+                contentDescription = stringResource(R.string.list_show_as_grid),
+            )
         }
     }
 }
@@ -211,6 +236,7 @@ private fun StatusFilter(selected: CharacterStatus?, onSelect: (CharacterStatus?
 private fun LoadedContent(
     content: ListViewState.Content.Loaded,
     favoriteIds: Set<Int>,
+    layout: CharacterLayout,
     onIntent: (ListViewIntent) -> Unit,
 ) {
     val gridState = rememberLazyGridState()
@@ -228,6 +254,7 @@ private fun LoadedContent(
             isFavorite = { it in favoriteIds },
             onCharacterClick = { onIntent(ListViewIntent.OpenCharacter(it)) },
             onFavoriteClick = { onIntent(ListViewIntent.ToggleFavorite(it)) },
+            layout = layout,
             gridState = gridState,
             footer = {
                 paginationFooter(
@@ -329,6 +356,7 @@ private class ListStateProvider : PreviewParameterProvider<ListViewState> {
         ListViewState(content = ListViewState.Content.Loading),
         ListViewState(content = previewLoaded(), favoriteIds = setOf(1)),
         ListViewState(content = previewLoaded(isOffline = true)),
+        ListViewState(content = previewLoaded(), layout = CharacterLayout.LIST),
         ListViewState(query = "xyz", content = ListViewState.Content.Empty),
         ListViewState(content = ListViewState.Content.Error(AppError.NO_CONNECTION)),
         ListViewState(
@@ -398,7 +426,12 @@ private fun LoadedContentPreview(
     @PreviewParameter(LoadedProvider::class) content: ListViewState.Content.Loaded,
 ) {
     PreviewSurface {
-        LoadedContent(content = content, favoriteIds = setOf(1), onIntent = {})
+        LoadedContent(
+            content = content,
+            favoriteIds = setOf(1),
+            layout = CharacterLayout.GRID,
+            onIntent = {},
+        )
     }
 }
 
