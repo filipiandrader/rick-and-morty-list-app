@@ -1,3 +1,28 @@
 <resources>
     <string name="app_name">Rick and Morty Explorer</string>
+
+    <string name="action_retry">Tentar novamente</string>
+    <string name="loading">Carregando</string>
+    <string name="action_open_details">Abrir detalhes</string>
+    <string name="favorite_character">Favoritar %1$s</string>
+
+    <string name="list_title">Personagens</string>
+    <string name="list_open_favorites">Ver favoritos</string>
+    <string name="list_search_label">Buscar por nome</string>
+    <string name="list_search_clear">Limpar busca</string>
+    <string name="list_filter_all">Todos</string>
+    <string name="list_empty_title">Nenhum personagem encontrado</string>
+    <string name="list_empty_message">Tente outro nome ou mude o filtro de status.</string>
+    <string name="list_offline">Você está offline. Mostrando personagens já carregados.</string>
+
+    <string name="error_title">Algo deu errado</string>
+    <string name="error_favorite">Não foi possível atualizar o favorito.</string>
+    <string name="error_no_connection">Sem conexão. Verifique a sua internet e tente novamente.</string>
+    <string name="error_not_found">Não encontramos este personagem.</string>
+    <string name="error_server">O servidor está com problemas. Tente novamente em instantes.</string>
+    <string name="error_unknown">Ocorreu um erro inesperado. Tente novamente.</string>
+
+    <string name="status_alive">Vivo</string>
+    <string name="status_dead">Morto</string>
+    <string name="status_unknown">Desconhecido</string>
 </resources>

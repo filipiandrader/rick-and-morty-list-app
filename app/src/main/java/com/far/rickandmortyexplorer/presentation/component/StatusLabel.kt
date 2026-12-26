@@ -1,0 +1,34 @@
+package com.far.rickandmortyexplorer.presentation.component
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.far.rickandmortyexplorer.domain.model.CharacterStatus
+
+@Composable
+fun StatusLabel(status: CharacterStatus, modifier: Modifier = Modifier) {
+    val color = when (status) {
+        CharacterStatus.ALIVE -> Color(0xFF2E9E5B)
+        CharacterStatus.DEAD -> Color(0xFFD64545)
+        CharacterStatus.UNKNOWN -> Color(0xFF8A8F98)
+    }
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(8.dp).background(color, CircleShape))
+        Text(stringResource(status.labelRes), style = MaterialTheme.typography.bodyMedium)
+    }
+}

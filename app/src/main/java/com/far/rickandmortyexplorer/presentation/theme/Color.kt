@@ -1,4 +1,4 @@
-package com.far.rickandmortyexplorer.ui.theme
+package com.far.rickandmortyexplorer.presentation.theme
 
 import androidx.compose.ui.graphics.Color
 
