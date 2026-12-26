@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -20,6 +21,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import com.far.rickandmortyexplorer.R
 import com.far.rickandmortyexplorer.domain.model.AppError
@@ -67,6 +71,53 @@ fun MessageState(
                 Text(message, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
             }
             action()
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun LoadingStatePreview() {
+    PreviewSurface {
+        LoadingState(Modifier.height(200.dp))
+    }
+}
+
+private class ErrorProvider : PreviewParameterProvider<AppError> {
+    override val values = AppError.entries.asSequence()
+}
+
+@PreviewLightDark
+@Composable
+private fun ErrorStatePreview(@PreviewParameter(ErrorProvider::class) error: AppError) {
+    PreviewSurface {
+        ErrorState(error = error, onRetry = {}, modifier = Modifier.height(320.dp))
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun MessageStatePreview() {
+    PreviewSurface {
+        MessageState(
+            title = stringResource(R.string.list_empty_title),
+            message = stringResource(R.string.list_empty_message),
+            modifier = Modifier.height(320.dp),
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun MessageStateWithActionPreview() {
+    PreviewSurface {
+        MessageState(
+            title = "Um título bem longo para verificar a quebra de linha",
+            message = "Uma mensagem longa o bastante para ocupar várias linhas e mostrar " +
+                "como o texto fica centralizado em telas estreitas.",
+            modifier = Modifier.height(400.dp),
+        ) {
+            Button(onClick = {}) { Text(stringResource(R.string.action_retry)) }
         }
     }
 }

@@ -3,6 +3,7 @@ package com.far.rickandmortyexplorer.data.local.database
 import androidx.room.Dao
 import androidx.room.Query
 import androidx.room.Upsert
+import com.far.rickandmortyexplorer.data.local.entity.CharacterEntity
 
 @Dao
 interface CharacterDao {

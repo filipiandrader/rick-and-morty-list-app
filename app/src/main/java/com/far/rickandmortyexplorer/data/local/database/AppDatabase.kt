@@ -8,7 +8,7 @@ import com.far.rickandmortyexplorer.data.local.entity.FavoriteEntity
 @Database(
     entities = [CharacterEntity::class, FavoriteEntity::class],
     version = 1,
-    exportSchema = true,
+    exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun characterDao(): CharacterDao

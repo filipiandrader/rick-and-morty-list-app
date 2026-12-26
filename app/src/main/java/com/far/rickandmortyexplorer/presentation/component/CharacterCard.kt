@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
@@ -17,10 +18,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.far.rickandmortyexplorer.R
 import com.far.rickandmortyexplorer.domain.model.Character
+import com.far.rickandmortyexplorer.domain.model.CharacterStatus
 
 @Composable
 fun CharacterCard(
@@ -72,3 +77,33 @@ fun CharacterCard(
         }
     }
 }
+
+private data class CardScenario(val character: Character, val isFavorite: Boolean)
+
+private class CardProvider : PreviewParameterProvider<CardScenario> {
+    override val values = sequenceOf(
+        CardScenario(previewCharacter(), isFavorite = false),
+        CardScenario(previewCharacter(), isFavorite = true),
+        CardScenario(previewCharacter(name = "Birdperson", status = CharacterStatus.DEAD), false),
+        CardScenario(previewCharacter(name = "Mr. Meeseeks", status = CharacterStatus.UNKNOWN), false),
+        CardScenario(previewCharacter(name = "Abradolf Lincler, o Clone de Nome Muito Longo"), true),
+    )
+}
+
+@PreviewLightDark
+@Composable
+private fun CharacterCardPreview(@PreviewParameter(CardProvider::class) scenario: CardScenario) {
+    PreviewSurface {
+        CharacterCard(
+            character = scenario.character,
+            isFavorite = scenario.isFavorite,
+            onClick = {},
+            onFavoriteClick = {},
+            modifier = Modifier
+                .width(180.dp)
+                .padding(8.dp),
+        )
+    }
+}
+
+

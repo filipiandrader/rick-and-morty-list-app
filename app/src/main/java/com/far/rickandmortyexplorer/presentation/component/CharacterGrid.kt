@@ -11,6 +11,9 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import com.far.rickandmortyexplorer.domain.model.Character
 
@@ -42,5 +45,28 @@ fun CharacterGrid(
             )
         }
         footer()
+    }
+}
+
+private class GridProvider : PreviewParameterProvider<List<Character>> {
+    override val values = sequenceOf(
+        previewCharacters,
+        previewCharacters.take(1),
+        previewCharacters.take(3),
+    )
+}
+
+@PreviewLightDark
+@Composable
+private fun CharacterGridPreview(
+    @PreviewParameter(GridProvider::class) characters: List<Character>,
+) {
+    PreviewSurface {
+        CharacterGrid(
+            characters = characters,
+            isFavorite = { it == 1 },
+            onCharacterClick = {},
+            onFavoriteClick = {},
+        )
     }
 }

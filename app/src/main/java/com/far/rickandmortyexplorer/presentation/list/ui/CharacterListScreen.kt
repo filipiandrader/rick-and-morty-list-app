@@ -46,17 +46,23 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.far.rickandmortyexplorer.R
+import com.far.rickandmortyexplorer.domain.model.AppError
 import com.far.rickandmortyexplorer.domain.model.CharacterStatus
 import com.far.rickandmortyexplorer.presentation.base.ObserveEvents
 import com.far.rickandmortyexplorer.presentation.component.CharacterGrid
 import com.far.rickandmortyexplorer.presentation.component.ErrorState
 import com.far.rickandmortyexplorer.presentation.component.LoadingState
 import com.far.rickandmortyexplorer.presentation.component.MessageState
+import com.far.rickandmortyexplorer.presentation.component.PreviewSurface
 import com.far.rickandmortyexplorer.presentation.component.labelRes
 import com.far.rickandmortyexplorer.presentation.component.messageRes
+import com.far.rickandmortyexplorer.presentation.component.previewCharacters
 import com.far.rickandmortyexplorer.presentation.list.viewmodel.ListViewEvent
 import com.far.rickandmortyexplorer.presentation.list.viewmodel.ListViewIntent
 import com.far.rickandmortyexplorer.presentation.list.viewmodel.ListViewModel
@@ -293,5 +299,97 @@ private fun OfflineBanner(onRetry: () -> Unit) {
             )
             TextButton(onClick = onRetry) { Text(stringResource(R.string.action_retry)) }
         }
+    }
+}
+
+private fun previewLoaded(
+    pagination: ListViewState.Pagination = ListViewState.Pagination.HasMore(nextPage = 2),
+    isOffline: Boolean = false,
+    count: Int = previewCharacters.size,
+) = ListViewState.Content.Loaded(
+    characters = previewCharacters.take(count),
+    pagination = pagination,
+    isOffline = isOffline,
+)
+
+private class ListStateProvider : PreviewParameterProvider<ListViewState> {
+    override val values = sequenceOf(
+        ListViewState(content = ListViewState.Content.Loading),
+        ListViewState(content = previewLoaded(), favoriteIds = setOf(1)),
+        ListViewState(content = previewLoaded(isOffline = true)),
+        ListViewState(query = "xyz", content = ListViewState.Content.Empty),
+        ListViewState(content = ListViewState.Content.Error(AppError.NO_CONNECTION)),
+        ListViewState(
+            query = "Rick",
+            selectedStatus = CharacterStatus.ALIVE,
+            content = previewLoaded(ListViewState.Pagination.EndReached, count = 1),
+        ),
+    )
+}
+
+@PreviewLightDark
+@Composable
+private fun CharacterListScreenPreview(
+    @PreviewParameter(ListStateProvider::class) state: ListViewState,
+) {
+    PreviewSurface {
+        CharacterListScreen(state = state, onIntent = {})
+    }
+}
+
+private class QueryProvider : PreviewParameterProvider<String> {
+    override val values = sequenceOf("", "Rick", "Um nome de personagem longo demais para o campo")
+}
+
+@PreviewLightDark
+@Composable
+private fun SearchFieldPreview(@PreviewParameter(QueryProvider::class) query: String) {
+    PreviewSurface {
+        SearchField(query = query, onQueryChange = {})
+    }
+}
+
+private class SelectedStatusProvider : PreviewParameterProvider<CharacterStatus?> {
+    override val values = sequenceOf(null) + CharacterStatus.entries.asSequence()
+}
+
+@PreviewLightDark
+@Composable
+private fun StatusFilterPreview(
+    @PreviewParameter(SelectedStatusProvider::class) selected: CharacterStatus?,
+) {
+    PreviewSurface {
+        StatusFilter(selected = selected, onSelect = {})
+    }
+}
+
+private class LoadedProvider : PreviewParameterProvider<ListViewState.Content.Loaded> {
+    override val values = sequenceOf(
+        previewLoaded(),
+        previewLoaded(isOffline = true),
+        previewLoaded(ListViewState.Pagination.Loading(page = 2), count = 2),
+        previewLoaded(
+            ListViewState.Pagination.Error(AppError.SERVER, failedPage = 2),
+            count = 2,
+        ),
+        previewLoaded(ListViewState.Pagination.EndReached, count = 1),
+    )
+}
+
+@PreviewLightDark
+@Composable
+private fun LoadedContentPreview(
+    @PreviewParameter(LoadedProvider::class) content: ListViewState.Content.Loaded,
+) {
+    PreviewSurface {
+        LoadedContent(content = content, favoriteIds = setOf(1), onIntent = {})
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun OfflineBannerPreview() {
+    PreviewSurface {
+        OfflineBanner(onRetry = {})
     }
 }
