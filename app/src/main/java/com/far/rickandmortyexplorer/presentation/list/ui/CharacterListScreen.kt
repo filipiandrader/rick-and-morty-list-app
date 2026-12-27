@@ -57,10 +57,10 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.far.rickandmortyexplorer.R
 import com.far.rickandmortyexplorer.domain.model.AppError
+import com.far.rickandmortyexplorer.domain.model.CharacterLayout
 import com.far.rickandmortyexplorer.domain.model.CharacterStatus
 import com.far.rickandmortyexplorer.presentation.base.ObserveEvents
 import com.far.rickandmortyexplorer.presentation.component.CharacterGrid
-import com.far.rickandmortyexplorer.presentation.component.CharacterLayout
 import com.far.rickandmortyexplorer.presentation.component.ErrorState
 import com.far.rickandmortyexplorer.presentation.component.LoadingState
 import com.far.rickandmortyexplorer.presentation.component.MessageState

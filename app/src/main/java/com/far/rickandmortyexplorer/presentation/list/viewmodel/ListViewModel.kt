@@ -3,33 +3,36 @@ package com.far.rickandmortyexplorer.presentation.list.viewmodel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.far.rickandmortyexplorer.domain.model.CharacterFilter
+import com.far.rickandmortyexplorer.domain.model.CharacterLayout
 import com.far.rickandmortyexplorer.domain.model.CharacterPage
 import com.far.rickandmortyexplorer.domain.model.CharacterStatus
 import com.far.rickandmortyexplorer.domain.model.Outcome
+import com.far.rickandmortyexplorer.domain.usecase.GetCharacterLayoutUseCase
 import com.far.rickandmortyexplorer.domain.usecase.GetCharactersUseCase
 import com.far.rickandmortyexplorer.domain.usecase.ObserveFavoriteIdsUseCase
+import com.far.rickandmortyexplorer.domain.usecase.SaveCharacterLayoutUseCase
 import com.far.rickandmortyexplorer.domain.usecase.ToggleFavoriteUseCase
 import com.far.rickandmortyexplorer.presentation.base.BaseViewModel
-import com.far.rickandmortyexplorer.presentation.component.CharacterLayout
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
-import kotlin.time.Duration.Companion.milliseconds
 
 class ListViewModel(
     private val savedStateHandle: SavedStateHandle,
     private val getCharacters: GetCharactersUseCase,
     private val toggleFavorite: ToggleFavoriteUseCase,
     private val observeFavoriteIds: ObserveFavoriteIdsUseCase,
+    getCharacterLayout: GetCharacterLayoutUseCase,
+    private val saveCharacterLayout: SaveCharacterLayoutUseCase,
 ) : BaseViewModel<ListViewState, ListViewIntent, ListViewEvent>(
     initialState = ListViewState(
         query = savedStateHandle.get<String>(KEY_QUERY).orEmpty(),
         selectedStatus = savedStateHandle.get<String>(KEY_STATUS)?.let(CharacterStatus::valueOf),
-        layout = savedStateHandle.get<String>(KEY_LAYOUT)?.let(CharacterLayout::valueOf)
-            ?: CharacterLayout.GRID,
+        layout = getCharacterLayout(),
     )
 ) {
 
@@ -82,7 +85,7 @@ class ListViewModel(
             CharacterLayout.GRID -> CharacterLayout.LIST
             CharacterLayout.LIST -> CharacterLayout.GRID
         }
-        savedStateHandle[KEY_LAYOUT] = layout.name
+        saveCharacterLayout(layout)
         setState { copy(layout = layout) }
     }
 
@@ -185,6 +188,5 @@ class ListViewModel(
         const val SEARCH_DEBOUNCE_MILLIS = 400L
         const val KEY_QUERY = "query"
         const val KEY_STATUS = "status"
-        const val KEY_LAYOUT = "layout"
     }
 }

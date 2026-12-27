@@ -2,12 +2,16 @@ package com.far.rickandmortyexplorer.di
 
 import com.far.rickandmortyexplorer.domain.usecase.GetCharacterDetailUseCase
 import com.far.rickandmortyexplorer.domain.usecase.GetCharacterDetailUseCaseImpl
+import com.far.rickandmortyexplorer.domain.usecase.GetCharacterLayoutUseCase
+import com.far.rickandmortyexplorer.domain.usecase.GetCharacterLayoutUseCaseImpl
 import com.far.rickandmortyexplorer.domain.usecase.GetCharactersUseCase
 import com.far.rickandmortyexplorer.domain.usecase.GetCharactersUseCaseImpl
 import com.far.rickandmortyexplorer.domain.usecase.ObserveFavoriteIdsUseCase
 import com.far.rickandmortyexplorer.domain.usecase.ObserveFavoriteIdsUseCaseImpl
 import com.far.rickandmortyexplorer.domain.usecase.ObserveFavoritesUseCase
 import com.far.rickandmortyexplorer.domain.usecase.ObserveFavoritesUseCaseImpl
+import com.far.rickandmortyexplorer.domain.usecase.SaveCharacterLayoutUseCase
+import com.far.rickandmortyexplorer.domain.usecase.SaveCharacterLayoutUseCaseImpl
 import com.far.rickandmortyexplorer.domain.usecase.ToggleFavoriteUseCase
 import com.far.rickandmortyexplorer.domain.usecase.ToggleFavoriteUseCaseImpl
 import org.koin.core.module.dsl.factoryOf
@@ -20,6 +24,8 @@ val domainModule = module {
     factoryOf(::GetCharacterDetailUseCaseImpl) bind GetCharacterDetailUseCase::class
     factoryOf(::ObserveFavoritesUseCaseImpl) bind ObserveFavoritesUseCase::class
     factoryOf(::ObserveFavoriteIdsUseCaseImpl) bind ObserveFavoriteIdsUseCase::class
+    factoryOf(::GetCharacterLayoutUseCaseImpl) bind GetCharacterLayoutUseCase::class
+    factoryOf(::SaveCharacterLayoutUseCaseImpl) bind SaveCharacterLayoutUseCase::class
     // single: o Mutex precisa ser o mesmo em todas as telas
     singleOf(::ToggleFavoriteUseCaseImpl) bind ToggleFavoriteUseCase::class
 }

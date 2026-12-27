@@ -2,9 +2,9 @@ package com.far.rickandmortyexplorer.presentation.list.viewmodel
 
 import com.far.rickandmortyexplorer.domain.model.AppError
 import com.far.rickandmortyexplorer.domain.model.Character
+import com.far.rickandmortyexplorer.domain.model.CharacterLayout
 import com.far.rickandmortyexplorer.domain.model.CharacterStatus
 import com.far.rickandmortyexplorer.presentation.base.ViewState
-import com.far.rickandmortyexplorer.presentation.component.CharacterLayout
 
 data class ListViewState(
     val query: String = "",

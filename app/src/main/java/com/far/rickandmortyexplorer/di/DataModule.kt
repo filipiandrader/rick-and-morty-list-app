@@ -1,5 +1,6 @@
 package com.far.rickandmortyexplorer.di
 
+import android.content.Context
 import com.far.rickandmortyexplorer.data.local.datasource.CharacterLocalDataSource
 import com.far.rickandmortyexplorer.data.local.datasource.CharacterLocalDataSourceImpl
 import com.far.rickandmortyexplorer.data.local.datasource.FavoriteLocalDataSource
@@ -8,11 +9,16 @@ import com.far.rickandmortyexplorer.data.remote.datasource.CharacterRemoteDataSo
 import com.far.rickandmortyexplorer.data.remote.datasource.CharacterRemoteDataSourceImpl
 import com.far.rickandmortyexplorer.data.repository.CharacterRepositoryImpl
 import com.far.rickandmortyexplorer.data.repository.FavoriteRepositoryImpl
+import com.far.rickandmortyexplorer.data.repository.LayoutPreferenceRepositoryImpl
 import com.far.rickandmortyexplorer.domain.repository.CharacterRepository
 import com.far.rickandmortyexplorer.domain.repository.FavoriteRepository
+import com.far.rickandmortyexplorer.domain.repository.LayoutPreferenceRepository
+import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.bind
 import org.koin.dsl.module
+
+private const val PREFERENCES_NAME = "settings"
 
 val dataModule = module {
     singleOf(::CharacterRemoteDataSourceImpl) bind CharacterRemoteDataSource::class
@@ -22,4 +28,9 @@ val dataModule = module {
 
     singleOf(::CharacterRepositoryImpl) bind CharacterRepository::class
     singleOf(::FavoriteRepositoryImpl) bind FavoriteRepository::class
+    single<LayoutPreferenceRepository> {
+        LayoutPreferenceRepositoryImpl(
+            androidContext().getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
+        )
+    }
 }
