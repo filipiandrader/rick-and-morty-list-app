@@ -3,6 +3,12 @@
 
     <string name="action_retry">Tentar novamente</string>
     <string name="action_back">Voltar</string>
+    <string name="action_confirm">Confirmar</string>
+    <string name="theme_open">Alterar tema</string>
+    <string name="theme_title">Tema</string>
+    <string name="theme_system">Padrão do sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
     <string name="loading">Carregando</string>
     <string name="action_open_details">Abrir detalhes</string>
     <string name="favorite_character">Favoritar %1$s</string>

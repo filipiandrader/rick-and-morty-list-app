@@ -39,6 +39,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
@@ -64,6 +65,7 @@ import com.far.rickandmortyexplorer.presentation.component.LayoutToggle
 import com.far.rickandmortyexplorer.presentation.component.LoadingState
 import com.far.rickandmortyexplorer.presentation.component.MessageState
 import com.far.rickandmortyexplorer.presentation.component.PreviewSurface
+import com.far.rickandmortyexplorer.presentation.component.ThemePickerSheet
 import com.far.rickandmortyexplorer.presentation.component.labelRes
 import com.far.rickandmortyexplorer.presentation.component.messageRes
 import com.far.rickandmortyexplorer.presentation.component.previewCharacters
@@ -71,6 +73,8 @@ import com.far.rickandmortyexplorer.presentation.list.viewmodel.ListViewEvent
 import com.far.rickandmortyexplorer.presentation.list.viewmodel.ListViewIntent
 import com.far.rickandmortyexplorer.presentation.list.viewmodel.ListViewModel
 import com.far.rickandmortyexplorer.presentation.list.viewmodel.ListViewState
+import com.far.rickandmortyexplorer.presentation.theme.viewmodel.ThemeViewIntent
+import com.far.rickandmortyexplorer.presentation.theme.viewmodel.ThemeViewModel
 import org.koin.androidx.compose.koinViewModel
 
 private const val LOAD_MORE_THRESHOLD = 6
@@ -80,10 +84,12 @@ fun CharacterListRoute(
     onOpenCharacter: (Int) -> Unit,
     onOpenFavorites: () -> Unit,
     viewModel: ListViewModel = koinViewModel(),
+    themeViewModel: ThemeViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val favoriteError = stringResource(R.string.error_favorite)
+    val themeState by themeViewModel.state.collectAsStateWithLifecycle()
 
     LifecycleEventEffect(Lifecycle.Event.ON_START) {
         viewModel.onIntent(ListViewIntent.LoadFirstPage)
@@ -100,9 +106,17 @@ fun CharacterListRoute(
     CharacterListScreen(
         state = state,
         onIntent = viewModel::onIntent,
-        snackbarHostState = snackbarHostState
+        snackbarHostState = snackbarHostState,
+        onOpenTheme = { themeViewModel.onIntent(ThemeViewIntent.OpenPicker) },
     )
 
+    if (themeState.isPickerOpen) {
+        ThemePickerSheet(
+            currentMode = themeState.themeMode,
+            onConfirm = { themeViewModel.onIntent(ThemeViewIntent.ConfirmTheme(it)) },
+            onDismiss = { themeViewModel.onIntent(ThemeViewIntent.DismissPicker) },
+        )
+    }
 }
 
 @Composable
@@ -110,12 +124,19 @@ fun CharacterListScreen(
     state: ListViewState,
     onIntent: (ListViewIntent) -> Unit,
     snackbarHostState: SnackbarHostState,
+    onOpenTheme: () -> Unit = {},
 ) {
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.list_title)) },
                 actions = {
+                    IconButton(onClick = onOpenTheme) {
+                        Icon(
+                            painterResource(R.drawable.ic_theme),
+                            contentDescription = stringResource(R.string.theme_open),
+                        )
+                    }
                     LayoutToggle(
                         layout = state.layout,
                         onToggle = { onIntent(ListViewIntent.ToggleLayout) },

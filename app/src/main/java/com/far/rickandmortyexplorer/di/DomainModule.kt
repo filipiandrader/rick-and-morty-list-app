@@ -6,12 +6,18 @@ import com.far.rickandmortyexplorer.domain.usecase.GetCharacterLayoutUseCase
 import com.far.rickandmortyexplorer.domain.usecase.GetCharacterLayoutUseCaseImpl
 import com.far.rickandmortyexplorer.domain.usecase.GetCharactersUseCase
 import com.far.rickandmortyexplorer.domain.usecase.GetCharactersUseCaseImpl
+import com.far.rickandmortyexplorer.domain.usecase.GetThemeModeUseCase
+import com.far.rickandmortyexplorer.domain.usecase.GetThemeModeUseCaseImpl
 import com.far.rickandmortyexplorer.domain.usecase.ObserveFavoriteIdsUseCase
 import com.far.rickandmortyexplorer.domain.usecase.ObserveFavoriteIdsUseCaseImpl
 import com.far.rickandmortyexplorer.domain.usecase.ObserveFavoritesUseCase
 import com.far.rickandmortyexplorer.domain.usecase.ObserveFavoritesUseCaseImpl
+import com.far.rickandmortyexplorer.domain.usecase.ObserveThemeModeUseCase
+import com.far.rickandmortyexplorer.domain.usecase.ObserveThemeModeUseCaseImpl
 import com.far.rickandmortyexplorer.domain.usecase.SaveCharacterLayoutUseCase
 import com.far.rickandmortyexplorer.domain.usecase.SaveCharacterLayoutUseCaseImpl
+import com.far.rickandmortyexplorer.domain.usecase.SaveThemeModeUseCase
+import com.far.rickandmortyexplorer.domain.usecase.SaveThemeModeUseCaseImpl
 import com.far.rickandmortyexplorer.domain.usecase.ToggleFavoriteUseCase
 import com.far.rickandmortyexplorer.domain.usecase.ToggleFavoriteUseCaseImpl
 import org.koin.core.module.dsl.factoryOf
@@ -26,6 +32,9 @@ val domainModule = module {
     factoryOf(::ObserveFavoriteIdsUseCaseImpl) bind ObserveFavoriteIdsUseCase::class
     factoryOf(::GetCharacterLayoutUseCaseImpl) bind GetCharacterLayoutUseCase::class
     factoryOf(::SaveCharacterLayoutUseCaseImpl) bind SaveCharacterLayoutUseCase::class
+    factoryOf(::GetThemeModeUseCaseImpl) bind GetThemeModeUseCase::class
+    factoryOf(::ObserveThemeModeUseCaseImpl) bind ObserveThemeModeUseCase::class
+    factoryOf(::SaveThemeModeUseCaseImpl) bind SaveThemeModeUseCase::class
     // single: o Mutex precisa ser o mesmo em todas as telas
     singleOf(::ToggleFavoriteUseCaseImpl) bind ToggleFavoriteUseCase::class
 }
