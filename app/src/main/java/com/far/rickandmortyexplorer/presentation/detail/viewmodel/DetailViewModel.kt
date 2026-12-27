@@ -21,17 +21,27 @@ class DetailViewModel(
 ) {
 
     private var loadJob: Job? = null
+    private var favoritesJob: Job? = null
 
     override fun onIntent(intent: DetailViewIntent) {
         when (intent) {
-            is DetailViewIntent.LoadDetail -> {
-                observeFavoriteIds(intent.characterId)
-                loadDetail(intent.characterId)
-            }
-
+            is DetailViewIntent.LoadDetail -> openDetail(intent.characterId)
             DetailViewIntent.ToggleFavorite -> changeFavorite()
             DetailViewIntent.Retry -> loadDetail(state.value.characterId ?: -1)
             DetailViewIntent.GoBack -> navigateBack()
+        }
+    }
+
+    // Sent on every ON_START, so it must not reload or observe again what is already there.
+    private fun openDetail(characterId: Int) {
+        val isSameCharacter = state.value.characterId == characterId
+        if (!isSameCharacter || favoritesJob?.isActive != true) {
+            observeFavoriteIds(characterId)
+        }
+        val isLoadedOrLoading = state.value.content is DetailViewState.Content.Loaded ||
+            loadJob?.isActive == true
+        if (!isSameCharacter || !isLoadedOrLoading) {
+            loadDetail(characterId)
         }
     }
 
@@ -41,7 +51,8 @@ class DetailViewModel(
 
     private fun observeFavoriteIds(characterId: Int) {
         setState { copy(characterId = characterId) }
-        observeFavoriteIds()
+        favoritesJob?.cancel()
+        favoritesJob = observeFavoriteIds()
             .onEach { ids -> setState { copy(isFavorite = characterId in ids) } }
             .catch { sendEvent(DetailViewEvent.ShowFavoriteError) }
             .launchIn(viewModelScope)
