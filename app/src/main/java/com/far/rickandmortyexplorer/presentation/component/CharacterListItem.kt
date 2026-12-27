@@ -33,14 +33,15 @@ fun CharacterListItem(
     modifier: Modifier = Modifier,
 ) {
     Card(modifier = modifier.fillMaxWidth()) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            modifier = Modifier.clickable(
+                onClickLabel = stringResource(R.string.action_open_details),
+                onClick = onClick,
+            ),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Row(
-                modifier = Modifier
-                    .weight(1f)
-                    .clickable(
-                        onClickLabel = stringResource(R.string.action_open_details),
-                        onClick = onClick,
-                    ),
+                modifier = Modifier.weight(1f),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
