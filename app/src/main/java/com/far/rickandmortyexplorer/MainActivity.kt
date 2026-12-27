@@ -41,7 +41,6 @@ class MainActivity : ComponentActivity() {
                 ThemeMode.DARK -> true
             }
 
-            // os ícones das barras do sistema seguem o tema do app, não o do aparelho
             DisposableEffect(darkTheme) {
                 enableEdgeToEdge(
                     statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { darkTheme },
@@ -51,7 +50,6 @@ class MainActivity : ComponentActivity() {
             }
 
             RickAndMortyExplorerTheme(darkTheme = darkTheme) {
-                // fundo do tema também durante as transições de tela
                 Surface(Modifier.fillMaxSize()) {
                     AppNavHost()
                 }

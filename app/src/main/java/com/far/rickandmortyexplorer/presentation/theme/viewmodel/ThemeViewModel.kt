@@ -14,7 +14,6 @@ class ThemeViewModel(
     private val observeThemeMode: ObserveThemeModeUseCase,
     private val saveThemeMode: SaveThemeModeUseCase,
 ) : BaseViewModel<ThemeViewState, ThemeViewIntent, ThemeViewEvent>(
-    // já começa com o valor salvo para o app não piscar no tema errado
     initialState = ThemeViewState(themeMode = getThemeMode())
 ) {
 
