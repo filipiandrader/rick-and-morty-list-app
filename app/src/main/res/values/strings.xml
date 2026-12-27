@@ -2,6 +2,7 @@
     <string name="app_name">Rick and Morty Explorer</string>
 
     <string name="action_retry">Tentar novamente</string>
+    <string name="action_back">Voltar</string>
     <string name="loading">Carregando</string>
     <string name="action_open_details">Abrir detalhes</string>
     <string name="favorite_character">Favoritar %1$s</string>
@@ -17,6 +18,22 @@
     <string name="list_empty_message">Tente outro nome ou mude o filtro de status.</string>
     <string name="list_offline">Você está offline. Mostrando personagens já carregados.</string>
 
+    <string name="detail_title">Detalhes</string>
+    <string name="detail_status">Status</string>
+    <string name="detail_species">Espécie</string>
+    <string name="detail_type">Tipo</string>
+    <string name="detail_gender">Gênero</string>
+    <string name="detail_origin">Origem</string>
+    <string name="detail_location">Última localização</string>
+    <string name="detail_place_unknown">Desconhecida</string>
+    <string name="detail_episodes">Aparições</string>
+    <plurals name="detail_episode_count">
+        <item quantity="one">%1$d episódio</item>
+        <item quantity="many">%1$d episódios</item>
+        <item quantity="other">%1$d episódios</item>
+    </plurals>
+    <string name="detail_image">Imagem de %1$s</string>
+
     <string name="error_title">Algo deu errado</string>
     <string name="error_favorite">Não foi possível atualizar o favorito.</string>
     <string name="error_no_connection">Sem conexão. Verifique a sua internet e tente novamente.</string>
@@ -27,4 +44,9 @@
     <string name="status_alive">Vivo</string>
     <string name="status_dead">Morto</string>
     <string name="status_unknown">Desconhecido</string>
+
+    <string name="gender_female">Feminino</string>
+    <string name="gender_male">Masculino</string>
+    <string name="gender_genderless">Sem gênero</string>
+    <string name="gender_unknown">Desconhecido</string>
 </resources>
