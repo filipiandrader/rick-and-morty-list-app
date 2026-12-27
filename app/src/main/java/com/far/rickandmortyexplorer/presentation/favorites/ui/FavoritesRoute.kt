@@ -19,6 +19,7 @@ import com.far.rickandmortyexplorer.presentation.base.ObserveEvents
 import com.far.rickandmortyexplorer.presentation.component.BackButton
 import com.far.rickandmortyexplorer.presentation.component.CharacterContent
 import com.far.rickandmortyexplorer.presentation.component.ErrorState
+import com.far.rickandmortyexplorer.presentation.component.LayoutToggle
 import com.far.rickandmortyexplorer.presentation.component.LoadingState
 import com.far.rickandmortyexplorer.presentation.component.MessageState
 import com.far.rickandmortyexplorer.presentation.favorites.viewmodel.FavoritesViewEvent
@@ -67,6 +68,12 @@ fun FavoritesScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.favorites_title)) },
                 navigationIcon = { BackButton(onClick = { onIntent(FavoritesViewIntent.GoBack) }) },
+                actions = {
+                    LayoutToggle(
+                        layout = state.layout,
+                        onToggle = { onIntent(FavoritesViewIntent.ToggleLayout) },
+                    )
+                },
             )
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
@@ -92,6 +99,7 @@ fun FavoritesScreen(
                 onCharacterClick = { onIntent(FavoritesViewIntent.OpenCharacter(it)) },
                 onFavoriteClick = { onIntent(FavoritesViewIntent.RemoveFavorite(it)) },
                 modifier = modifier,
+                layout = state.layout,
             )
         }
     }

@@ -26,7 +26,7 @@ class ListViewModel(
     private val getCharacters: GetCharactersUseCase,
     private val toggleFavorite: ToggleFavoriteUseCase,
     private val observeFavoriteIds: ObserveFavoriteIdsUseCase,
-    getCharacterLayout: GetCharacterLayoutUseCase,
+    private val getCharacterLayout: GetCharacterLayoutUseCase,
     private val saveCharacterLayout: SaveCharacterLayoutUseCase,
 ) : BaseViewModel<ListViewState, ListViewIntent, ListViewEvent>(
     initialState = ListViewState(
@@ -42,6 +42,8 @@ class ListViewModel(
     override fun onIntent(intent: ListViewIntent) {
         when (intent) {
             ListViewIntent.LoadFirstPage -> {
+                // o layout também pode ser trocado na tela de favoritos
+                setState { copy(layout = getCharacterLayout()) }
                 observeFavorites()
                 if (!hasResult() && loadJob?.isActive != true) loadFirstPage()
             }

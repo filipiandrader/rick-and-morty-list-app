@@ -15,7 +15,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Search
@@ -40,7 +39,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
@@ -62,6 +60,7 @@ import com.far.rickandmortyexplorer.domain.model.CharacterStatus
 import com.far.rickandmortyexplorer.presentation.base.ObserveEvents
 import com.far.rickandmortyexplorer.presentation.component.CharacterContent
 import com.far.rickandmortyexplorer.presentation.component.ErrorState
+import com.far.rickandmortyexplorer.presentation.component.LayoutToggle
 import com.far.rickandmortyexplorer.presentation.component.LoadingState
 import com.far.rickandmortyexplorer.presentation.component.MessageState
 import com.far.rickandmortyexplorer.presentation.component.PreviewSurface
@@ -160,23 +159,6 @@ fun CharacterListScreen(
                     onIntent = onIntent,
                 )
             }
-        }
-    }
-}
-
-@Composable
-private fun LayoutToggle(layout: CharacterLayout, onToggle: () -> Unit) {
-    IconButton(onClick = onToggle) {
-        when (layout) {
-            CharacterLayout.GRID -> Icon(
-                Icons.AutoMirrored.Filled.List,
-                contentDescription = stringResource(R.string.list_show_as_list),
-            )
-
-            CharacterLayout.LIST -> Icon(
-                painterResource(R.drawable.ic_grid_view),
-                contentDescription = stringResource(R.string.list_show_as_grid),
-            )
         }
     }
 }

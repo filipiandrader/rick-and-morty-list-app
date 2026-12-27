@@ -8,4 +8,5 @@ sealed interface FavoritesViewIntent : ViewIntent {
     data class RemoveFavorite(val id: Int) : FavoritesViewIntent
     data class OpenCharacter(val id: Int) : FavoritesViewIntent
     data object GoBack : FavoritesViewIntent
+    data object ToggleLayout : FavoritesViewIntent
 }
