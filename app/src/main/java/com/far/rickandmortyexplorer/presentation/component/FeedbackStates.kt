@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -32,7 +33,12 @@ import com.far.rickandmortyexplorer.domain.model.AppError
 fun LoadingState(modifier: Modifier = Modifier) {
     val description = stringResource(R.string.loading)
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        CircularProgressIndicator(Modifier.semantics { contentDescription = description })
+        CircularProgressIndicator(
+            Modifier.semantics {
+                contentDescription = description
+                liveRegion = LiveRegionMode.Polite
+            },
+        )
     }
 }
 
@@ -67,7 +73,12 @@ fun MessageState(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text(title, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+                Text(
+                    text = title,
+                    modifier = Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.titleLarge,
+                    textAlign = TextAlign.Center,
+                )
                 Text(message, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
             }
             action()

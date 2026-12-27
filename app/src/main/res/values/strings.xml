@@ -12,6 +12,9 @@
     <string name="loading">Carregando</string>
     <string name="action_open_details">Abrir detalhes</string>
     <string name="favorite_character">Favoritar %1$s</string>
+    <string name="favorite_state_on">Favorito</string>
+    <string name="favorite_state_off">Não favorito</string>
+    <string name="status_description">Status: %1$s</string>
 
     <string name="list_title">Personagens</string>
     <string name="list_show_as_list">Ver em lista</string>

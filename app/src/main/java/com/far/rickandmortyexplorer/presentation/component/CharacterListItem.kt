@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.PreviewFontScale
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
@@ -51,7 +52,10 @@ fun CharacterListItem(
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.size(96.dp),
                 )
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(
+                    modifier = Modifier.padding(vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
                     Text(character.name, style = MaterialTheme.typography.titleMedium)
                     StatusLabel(character.status)
                 }
@@ -90,5 +94,13 @@ private fun CharacterListItemPreview(
             onFavoriteClick = {},
             modifier = Modifier.padding(8.dp),
         )
+    }
+}
+
+@PreviewFontScale
+@Composable
+private fun CharacterListItemFontScalePreview() {
+    PreviewSurface {
+        CharacterListItem(previewCharacter(), isFavorite = true, onClick = {}, onFavoriteClick = {})
     }
 }

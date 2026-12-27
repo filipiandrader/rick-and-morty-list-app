@@ -40,6 +40,7 @@ import com.far.rickandmortyexplorer.presentation.component.BackButton
 import com.far.rickandmortyexplorer.presentation.component.ErrorState
 import com.far.rickandmortyexplorer.presentation.component.FavoriteButton
 import com.far.rickandmortyexplorer.presentation.component.LoadingState
+import com.far.rickandmortyexplorer.presentation.component.ScreenTitle
 import com.far.rickandmortyexplorer.presentation.component.labelRes
 import com.far.rickandmortyexplorer.presentation.detail.viewmodel.DetailViewEvent
 import com.far.rickandmortyexplorer.presentation.detail.viewmodel.DetailViewIntent
@@ -86,7 +87,7 @@ private fun CharacterDetailScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.detail_title)) },
+                title = { ScreenTitle(stringResource(R.string.detail_title)) },
                 navigationIcon = { BackButton(onClick = { onIntent(DetailViewIntent.GoBack) }) },
                 actions = {
                     if (content is DetailViewState.Content.Loaded) {

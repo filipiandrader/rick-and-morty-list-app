@@ -22,6 +22,7 @@ import com.far.rickandmortyexplorer.presentation.component.ErrorState
 import com.far.rickandmortyexplorer.presentation.component.LayoutToggle
 import com.far.rickandmortyexplorer.presentation.component.LoadingState
 import com.far.rickandmortyexplorer.presentation.component.MessageState
+import com.far.rickandmortyexplorer.presentation.component.ScreenTitle
 import com.far.rickandmortyexplorer.presentation.favorites.viewmodel.FavoritesViewEvent
 import com.far.rickandmortyexplorer.presentation.favorites.viewmodel.FavoritesViewIntent
 import com.far.rickandmortyexplorer.presentation.favorites.viewmodel.FavoritesViewModel
@@ -66,7 +67,7 @@ fun FavoritesScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.favorites_title)) },
+                title = { ScreenTitle(stringResource(R.string.favorites_title)) },
                 navigationIcon = { BackButton(onClick = { onIntent(FavoritesViewIntent.GoBack) }) },
                 actions = {
                     LayoutToggle(

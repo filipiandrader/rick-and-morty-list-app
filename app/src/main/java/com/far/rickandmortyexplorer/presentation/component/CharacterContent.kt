@@ -11,6 +11,8 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.tooling.preview.PreviewFontScale
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
@@ -30,9 +32,11 @@ fun CharacterContent(
     contentPadding: PaddingValues = PaddingValues(16.dp),
     footer: LazyGridScope.() -> Unit = {},
 ) {
+    // com fonte ampliada as colunas ficam mais largas, e o grid passa a ter menos colunas
+    val minCardWidth = 160.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)
     LazyVerticalGrid(
         columns = when (layout) {
-            CharacterLayout.GRID -> GridCells.Adaptive(minSize = 160.dp)
+            CharacterLayout.GRID -> GridCells.Adaptive(minSize = minCardWidth)
             CharacterLayout.LIST -> GridCells.Fixed(1)
         },
         modifier = modifier.fillMaxSize(),
@@ -95,6 +99,19 @@ private fun CharacterGridContentLayoutPreview() {
             onCharacterClick = {},
             onFavoriteClick = {},
             layout = CharacterLayout.LIST,
+        )
+    }
+}
+
+@PreviewFontScale
+@Composable
+private fun CharacterContentFontScalePreview() {
+    PreviewSurface {
+        CharacterContent(
+            characters = previewCharacters,
+            isFavorite = { it == 1 },
+            onCharacterClick = {},
+            onFavoriteClick = {},
         )
     }
 }

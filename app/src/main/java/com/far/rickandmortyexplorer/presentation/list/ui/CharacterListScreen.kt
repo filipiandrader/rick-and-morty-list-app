@@ -4,6 +4,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -65,6 +66,7 @@ import com.far.rickandmortyexplorer.presentation.component.LayoutToggle
 import com.far.rickandmortyexplorer.presentation.component.LoadingState
 import com.far.rickandmortyexplorer.presentation.component.MessageState
 import com.far.rickandmortyexplorer.presentation.component.PreviewSurface
+import com.far.rickandmortyexplorer.presentation.component.ScreenTitle
 import com.far.rickandmortyexplorer.presentation.component.ThemePickerSheet
 import com.far.rickandmortyexplorer.presentation.component.labelRes
 import com.far.rickandmortyexplorer.presentation.component.messageRes
@@ -129,7 +131,7 @@ fun CharacterListScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.list_title)) },
+                title = { ScreenTitle(stringResource(R.string.list_title)) },
                 actions = {
                     IconButton(onClick = onOpenTheme) {
                         Icon(
@@ -301,7 +303,12 @@ private fun LazyGridScope.paginationFooter(
                     .fillMaxWidth()
                     .padding(16.dp), contentAlignment = Alignment.Center
             ) {
-                CircularProgressIndicator(Modifier.semantics { contentDescription = description })
+                CircularProgressIndicator(
+                    Modifier.semantics {
+                        contentDescription = description
+                        liveRegion = LiveRegionMode.Polite
+                    },
+                )
             }
         }
 
@@ -326,17 +333,17 @@ private fun LazyGridScope.paginationFooter(
 @Composable
 private fun OfflineBanner(onRetry: () -> Unit) {
     Surface(color = MaterialTheme.colorScheme.secondaryContainer) {
-        Row(
+        // o botão vai para a linha de baixo quando o texto ampliado não deixa espaço
+        FlowRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+            itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = stringResource(R.string.list_offline),
-                modifier = Modifier
-                    .weight(1f)
-                    .semantics { liveRegion = LiveRegionMode.Polite },
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                 style = MaterialTheme.typography.bodyMedium,
             )
             TextButton(onClick = onRetry) { Text(stringResource(R.string.action_retry)) }

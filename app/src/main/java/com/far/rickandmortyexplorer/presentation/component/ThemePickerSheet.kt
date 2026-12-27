@@ -7,8 +7,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -24,6 +26,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.tooling.preview.PreviewFontScale
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
@@ -50,10 +55,16 @@ private fun ThemePickerContent(currentMode: ThemeMode, onConfirm: (ThemeMode) ->
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            // com fonte ampliada ou em paisagem as opções não cabem sem rolagem
+            .verticalScroll(rememberScrollState())
             .padding(start = 24.dp, end = 24.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text(stringResource(R.string.theme_title), style = MaterialTheme.typography.titleLarge)
+        Text(
+            text = stringResource(R.string.theme_title),
+            modifier = Modifier.semantics { heading() },
+            style = MaterialTheme.typography.titleLarge,
+        )
         Column(Modifier.selectableGroup()) {
             ThemeMode.entries.forEach { mode ->
                 Row(
@@ -98,5 +109,13 @@ private fun ThemePickerContentPreview(
 ) {
     PreviewSurface {
         ThemePickerContent(currentMode = mode, onConfirm = {})
+    }
+}
+
+@PreviewFontScale
+@Composable
+private fun ThemePickerFontScalePreview() {
+    PreviewSurface {
+        ThemePickerContent(currentMode = ThemeMode.SYSTEM, onConfirm = {})
     }
 }

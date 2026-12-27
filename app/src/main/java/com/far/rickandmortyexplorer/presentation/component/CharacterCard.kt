@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.PreviewFontScale
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
@@ -106,4 +107,10 @@ private fun CharacterCardPreview(@PreviewParameter(CardProvider::class) scenario
     }
 }
 
-
+@PreviewFontScale
+@Composable
+private fun CharacterCardFontScalePreview() {
+    PreviewSurface {
+        CharacterCard(previewCharacter(), isFavorite = true, onClick = {}, onFavoriteClick = {})
+    }
+}

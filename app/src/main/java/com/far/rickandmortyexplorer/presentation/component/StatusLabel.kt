@@ -14,10 +14,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
+import com.far.rickandmortyexplorer.R
 import com.far.rickandmortyexplorer.domain.model.CharacterStatus
 
 @Composable
@@ -27,13 +30,16 @@ fun StatusLabel(status: CharacterStatus, modifier: Modifier = Modifier) {
         CharacterStatus.DEAD -> Color(0xFFD64545)
         CharacterStatus.UNKNOWN -> Color(0xFF8A8F98)
     }
+    val label = stringResource(status.labelRes)
+    val description = stringResource(R.string.status_description, label)
     Row(
-        modifier = modifier,
+        // a cor da bolinha não é lida, então o texto diz do que se trata
+        modifier = modifier.clearAndSetSemantics { contentDescription = description },
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(8.dp).background(color, CircleShape))
-        Text(stringResource(status.labelRes), style = MaterialTheme.typography.bodyMedium)
+        Text(label, style = MaterialTheme.typography.bodyMedium)
     }
 }
 
