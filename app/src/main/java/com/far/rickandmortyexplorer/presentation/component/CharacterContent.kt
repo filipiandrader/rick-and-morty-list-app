@@ -19,7 +19,7 @@ import com.far.rickandmortyexplorer.domain.model.Character
 import com.far.rickandmortyexplorer.domain.model.CharacterLayout
 
 @Composable
-fun CharacterGrid(
+fun CharacterContent(
     characters: List<Character>,
     isFavorite: (Int) -> Boolean,
     onCharacterClick: (Int) -> Unit,
@@ -76,7 +76,7 @@ private fun CharacterGridPreview(
     @PreviewParameter(GridProvider::class) characters: List<Character>,
 ) {
     PreviewSurface {
-        CharacterGrid(
+        CharacterContent(
             characters = characters,
             isFavorite = { it == 1 },
             onCharacterClick = {},
@@ -87,9 +87,9 @@ private fun CharacterGridPreview(
 
 @PreviewLightDark
 @Composable
-private fun CharacterGridListLayoutPreview() {
+private fun CharacterGridContentLayoutPreview() {
     PreviewSurface {
-        CharacterGrid(
+        CharacterContent(
             characters = previewCharacters,
             isFavorite = { it == 1 },
             onCharacterClick = {},

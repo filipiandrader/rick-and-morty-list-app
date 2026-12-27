@@ -6,6 +6,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.far.rickandmortyexplorer.presentation.detail.ui.CharacterDetailRoute
+import com.far.rickandmortyexplorer.presentation.favorites.ui.FavoritesRoute
 import com.far.rickandmortyexplorer.presentation.list.ui.CharacterListRoute
 
 @Composable
@@ -31,7 +32,10 @@ fun AppNavHost() {
             )
         }
         composable<FavoritesDestination> {
-            // TODO
+            FavoritesRoute(
+                onBack = { navController.popBackStack<FavoritesDestination>(inclusive = true) },
+                onOpenCharacter = openCharacter,
+            )
         }
     }
 }

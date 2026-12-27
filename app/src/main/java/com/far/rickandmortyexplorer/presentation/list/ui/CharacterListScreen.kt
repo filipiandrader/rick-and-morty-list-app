@@ -60,7 +60,7 @@ import com.far.rickandmortyexplorer.domain.model.AppError
 import com.far.rickandmortyexplorer.domain.model.CharacterLayout
 import com.far.rickandmortyexplorer.domain.model.CharacterStatus
 import com.far.rickandmortyexplorer.presentation.base.ObserveEvents
-import com.far.rickandmortyexplorer.presentation.component.CharacterGrid
+import com.far.rickandmortyexplorer.presentation.component.CharacterContent
 import com.far.rickandmortyexplorer.presentation.component.ErrorState
 import com.far.rickandmortyexplorer.presentation.component.LoadingState
 import com.far.rickandmortyexplorer.presentation.component.MessageState
@@ -249,7 +249,7 @@ private fun LoadedContent(
 
     Column {
         if (content.isOffline) OfflineBanner(onRetry = { onIntent(ListViewIntent.Retry) })
-        CharacterGrid(
+        CharacterContent(
             characters = content.characters,
             isFavorite = { it in favoriteIds },
             onCharacterClick = { onIntent(ListViewIntent.OpenCharacter(it)) },
