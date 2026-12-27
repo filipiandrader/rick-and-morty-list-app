@@ -15,6 +15,7 @@ captures/
 .cxx/
 *.aab
 *.apk
+!sample/*.apk
 output-metadata.json
 
 # IntelliJ
